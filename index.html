@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nova Terra Foundation — Eradicating Malaria Worldwide</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#06080d;
+      --bg-secondary:#0b111a;
+      --card:#0f1724cc;
+      --glass:rgba(255,255,255,0.06);
+      --border:rgba(255,255,255,0.09);
+
+      --white:#f4f7fb;
+      --muted:#9aa5b5;
+
+      --emerald:#00d084;
+      --cyan:#5ae7ff;
+      --gold:#d8b26e;
+
+      --gradient:
+      linear-gradient(
+      135deg,
+      rgba(0,208,132,.12),
+      rgba(90,231,255,.08),
+      rgba(216,178,110,.10)
+      );
+
+      --shadow:
+      0 10px 40px rgba(0,0,0,.35);
+
+      --radius:24px;
+
+      --transition:
+      cubic-bezier(.16,1,.3,1);
+
+      --container:
+      min(1400px, calc(100% - 80px));
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:
+      radial-gradient(circle at top left, rgba(0,208,132,.12), transparent 35%),
+      radial-gradient(circle at bottom right, rgba(90,231,255,.08), transparent 35%),
+      var(--bg);
+
+      color:var(--white);
+      font-family:'Inter', sans-serif;
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:'';
+      position:fixed;
+      inset:0;
+      background-image:
+      linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+
+      background-size:70px 70px;
+      mask-image:radial-gradient(circle at center, black 25%, transparent 90%);
+      pointer-events:none;
+      z-index:-2;
+    }
+
+    .cursor-glow{
+      width:500px;
+      height:500px;
+      position:fixed;
+      background:
+      radial-gradient(circle,
+      rgba(90,231,255,.10),
+      transparent 60%);
+      pointer-events:none;
+      z-index:-1;
+      transform:translate(-50%,-50%);
+      transition:transform .12s linear;
+    }
+
+    .container{
+      width:var(--container);
+      margin:auto;
+    }
+
+    section{
+      position:relative;
+      padding:120px 0;
+    }
+
+    h1,h2,h3,h4{
+      font-family:'Space Grotesk', sans-serif;
+      letter-spacing:-0.04em;
+    }
+
+    h1{
+      font-size:clamp(3rem,8vw,7rem);
+      line-height:.95;
+      font-weight:800;
+    }
+
+    h2{
+      font-size:clamp(2.4rem,5vw,4rem);
+      margin-bottom:24px;
+    }
+
+    p{
+      color:var(--muted);
+      line-height:1.8;
+      font-size:1.03rem;
+    }
+
+    .eyebrow{
+      color:var(--emerald);
+      text-transform:uppercase;
+      font-size:.8rem;
+      letter-spacing:.25em;
+      margin-bottom:18px;
+      font-weight:700;
+    }
+
+    /* NAV */
+
+    nav{
+      position:fixed;
+      top:0;
+      width:100%;
+      z-index:1000;
+      transition:.4s var(--transition);
+      backdrop-filter:blur(0px);
+    }
+
+    nav.scrolled{
+      background:rgba(5,8,14,.72);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid rgba(255,255,255,.05);
+    }
+
+    .nav-inner{
+      width:var(--container);
+      margin:auto;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:24px 0;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      font-weight:700;
+      letter-spacing:.05em;
+    }
+
+    .logo-dot{
+      width:16px;
+      height:16px;
+      border-radius:50%;
+      background:linear-gradient(135deg,var(--emerald),var(--cyan));
+      box-shadow:0 0 20px rgba(0,208,132,.8);
+    }
+
+    .nav-links{
+      display:flex;
+      gap:40px;
+      align-items:center;
+    }
+
+    .nav-links a{
+      color:var(--muted);
+      text-decoration:none;
+      transition:.3s;
+      position:relative;
+    }
+
+    .nav-links a:hover{
+      color:var(--white);
+    }
+
+    .btn{
+      position:relative;
+      overflow:hidden;
+      padding:16px 28px;
+      border-radius:999px;
+      border:none;
+      cursor:pointer;
+      font-weight:700;
+      transition:.4s var(--transition);
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+    }
+
+    .btn-primary{
+      background:
+      linear-gradient(135deg,
+      var(--emerald),
+      #09b7c8);
+      color:#02140e;
+      box-shadow:
+      0 10px 30px rgba(0,208,132,.25);
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-4px) scale(1.02);
+    }
+
+    .btn-secondary{
+      background:rgba(255,255,255,.04);
+      color:var(--white);
+      border:1px solid rgba(255,255,255,.08);
+      backdrop-filter:blur(12px);
+    }
+
+    .btn-secondary:hover{
+      border-color:rgba(255,255,255,.25);
+      transform:translateY(-4px);
+    }
+
+    /* HERO */
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      overflow:hidden;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.2fr .8fr;
+      gap:80px;
+      align-items:center;
+    }
+
+    .hero p{
+      max-width:700px;
+      margin:32px 0;
+      font-size:1.15rem;
+    }
+
+    .hero-buttons{
+      display:flex;
+      gap:18px;
+      flex-wrap:wrap;
+      margin-top:40px;
+    }
+
+    .hero-visual{
+      position:relative;
+      height:700px;
+    }
+
+    .orb{
+      position:absolute;
+      border-radius:50%;
+      filter:blur(80px);
+      animation:float 8s ease-in-out infinite;
+    }
+
+    .orb.one{
+      width:280px;
+      height:280px;
+      background:rgba(0,208,132,.16);
+      top:0;
+      right:0;
+    }
+
+    .orb.two{
+      width:220px;
+      height:220px;
+      background:rgba(90,231,255,.14);
+      bottom:10%;
+      left:10%;
+      animation-delay:2s;
+    }
+
+    .hero-panel{
+      position:absolute;
+      inset:80px;
+      border-radius:36px;
+      background:var(--gradient);
+      backdrop-filter:blur(30px);
+      border:1px solid rgba(255,255,255,.08);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+
+    .hero-panel::before{
+      content:'';
+      position:absolute;
+      inset:0;
+      background:
+      radial-gradient(circle at top right,
+      rgba(255,255,255,.08),
+      transparent 40%);
+    }
+
+    .floating-card{
+      position:absolute;
+      background:rgba(255,255,255,.05);
+      backdrop-filter:blur(18px);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:22px;
+      padding:24px;
+      box-shadow:var(--shadow);
+      animation:float 6s ease-in-out infinite;
+    }
+
+    .floating-card:nth-child(1){
+      top:40px;
+      left:-40px;
+    }
+
+    .floating-card:nth-child(2){
+      bottom:40px;
+      right:-40px;
+      animation-delay:2s;
+    }
+
+    .floating-card h3{
+      font-size:2rem;
+      margin-bottom:10px;
+    }
+
+    /* IMPACT */
+
+    .section-title{
+      max-width:800px;
+      margin-bottom:80px;
+    }
+
+    .impact-grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:24px;
+    }
+
+    .glass-card{
+      background:var(--glass);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      padding:40px;
+      backdrop-filter:blur(18px);
+      transition:.5s var(--transition);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .glass-card::before{
+      content:'';
+      position:absolute;
+      inset:0;
+      background:
+      linear-gradient(
+      135deg,
+      rgba(255,255,255,.06),
+      transparent 50%);
+      opacity:0;
+      transition:.5s;
+    }
+
+    .glass-card:hover::before{
+      opacity:1;
+    }
+
+    .glass-card:hover{
+      transform:translateY(-12px);
+      border-color:rgba(255,255,255,.18);
+    }
+
+    .stat{
+      font-size:3rem;
+      font-weight:800;
+      margin-bottom:12px;
+      color:var(--white);
+    }
+
+    /* STORY */
+
+    .story-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:60px;
+      align-items:center;
+    }
+
+    .story-image{
+      height:650px;
+      border-radius:36px;
+      overflow:hidden;
+      position:relative;
+      background:
+      linear-gradient(
+      135deg,
+      rgba(0,208,132,.15),
+      rgba(90,231,255,.08)
+      ),
+      url('https://images.unsplash.com/photo-1516574187841-cb9cc2ca948b?q=80&w=1974&auto=format&fit=crop')
+      center/cover;
+    }
+
+    .story-image::after{
+      content:'';
+      position:absolute;
+      inset:0;
+      background:
+      linear-gradient(to top,
+      rgba(0,0,0,.55),
+      transparent 45%);
+    }
+
+    .story-copy p{
+      margin-bottom:26px;
+    }
+
+    /* INNOVATION */
+
+    .innovation-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:30px;
+    }
+
+    .innovation-card{
+      padding:40px;
+      border-radius:30px;
+      background:
+      linear-gradient(
+      135deg,
+      rgba(255,255,255,.05),
+      rgba(255,255,255,.02)
+      );
+
+      border:1px solid rgba(255,255,255,.08);
+      position:relative;
+      overflow:hidden;
+      transition:.5s var(--transition);
+    }
+
+    .innovation-card:hover{
+      transform:translateY(-10px);
+    }
+
+    .innovation-card::after{
+      content:'';
+      position:absolute;
+      width:300px;
+      height:300px;
+      border-radius:50%;
+      background:rgba(0,208,132,.08);
+      top:-160px;
+      right:-160px;
+      filter:blur(30px);
+    }
+
+    .innovation-card h3{
+      margin:20px 0;
+      font-size:1.5rem;
+    }
+
+    .icon{
+      width:70px;
+      height:70px;
+      border-radius:18px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:
+      linear-gradient(135deg,
+      rgba(0,208,132,.18),
+      rgba(90,231,255,.12));
+      font-size:1.8rem;
+    }
+
+    /* DONATION */
+
+    .donation-wrapper{
+      display:grid;
+      grid-template-columns:1fr .8fr;
+      gap:40px;
+    }
+
+    .tiers{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:20px;
+      margin-top:30px;
+    }
+
+    .tier{
+      padding:28px;
+      border-radius:24px;
+      border:1px solid rgba(255,255,255,.08);
+      background:rgba(255,255,255,.03);
+      transition:.4s;
+      cursor:pointer;
+    }
+
+    .tier:hover,
+    .tier.active{
+      border-color:var(--emerald);
+      transform:translateY(-8px);
+      background:rgba(0,208,132,.08);
+    }
+
+    .tier h3{
+      font-size:2rem;
+      margin-bottom:10px;
+    }
+
+    .donation-panel{
+      background:var(--gradient);
+      border-radius:36px;
+      padding:40px;
+      border:1px solid rgba(255,255,255,.08);
+      backdrop-filter:blur(18px);
+    }
+
+    .amounts{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
+      margin:28px 0;
+    }
+
+    .amount-btn{
+      padding:18px;
+      border-radius:18px;
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.08);
+      color:var(--white);
+      cursor:pointer;
+      transition:.3s;
+      text-align:center;
+      font-weight:700;
+    }
+
+    .amount-btn:hover,
+    .amount-btn.active{
+      background:rgba(0,208,132,.18);
+      border-color:var(--emerald);
+    }
+
+    .secure{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      margin-top:24px;
+      color:var(--muted);
+      font-size:.95rem;
+    }
+
+    /* TIMELINE */
+
+    .timeline{
+      position:relative;
+      margin-top:80px;
+    }
+
+    .timeline::before{
+      content:'';
+      position:absolute;
+      left:50%;
+      top:0;
+      width:2px;
+      height:100%;
+      background:linear-gradient(
+      to bottom,
+      transparent,
+      var(--emerald),
+      transparent);
+    }
+
+    .timeline-item{
+      width:50%;
+      padding:40px;
+      position:relative;
+    }
+
+    .timeline-item:nth-child(odd){
+      left:0;
+      text-align:right;
+    }
+
+    .timeline-item:nth-child(even){
+      left:50%;
+    }
+
+    .timeline-card{
+      padding:32px;
+      border-radius:24px;
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);
+    }
+
+    .timeline-year{
+      color:var(--emerald);
+      font-weight:700;
+      margin-bottom:12px;
+    }
+
+    /* TESTIMONIALS */
+
+    .testimonial-slider{
+      display:flex;
+      gap:24px;
+      overflow:auto;
+      scroll-snap-type:x mandatory;
+      padding-bottom:10px;
+    }
+
+    .testimonial-slider::-webkit-scrollbar{
+      display:none;
+    }
+
+    .testimonial{
+      min-width:420px;
+      scroll-snap-align:start;
+      padding:40px;
+      border-radius:30px;
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);
+    }
+
+    .quote{
+      font-size:1.1rem;
+      line-height:1.9;
+      margin-bottom:28px;
+      color:var(--white);
+    }
+
+    /* CTA */
+
+    .cta{
+      text-align:center;
+      padding:180px 0;
+    }
+
+    .cta-panel{
+      padding:100px 60px;
+      border-radius:40px;
+      background:
+      linear-gradient(
+      135deg,
+      rgba(0,208,132,.14),
+      rgba(90,231,255,.08),
+      rgba(216,178,110,.10)
+      );
+
+      border:1px solid rgba(255,255,255,.08);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .cta-panel::before{
+      content:'';
+      position:absolute;
+      inset:0;
+      background:
+      radial-gradient(circle at center,
+      rgba(255,255,255,.08),
+      transparent 55%);
+    }
+
+    .cta h2{
+      max-width:900px;
+      margin:0 auto 24px;
+    }
+
+    .cta p{
+      max-width:760px;
+      margin:0 auto 40px;
+    }
+
+    /* FOOTER */
+
+    footer{
+      padding:80px 0;
+      border-top:1px solid rgba(255,255,255,.06);
+    }
+
+    .footer-grid{
+      display:grid;
+      grid-template-columns:2fr 1fr 1fr 1fr;
+      gap:40px;
+    }
+
+    .footer-links{
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+    }
+
+    .footer-links a{
+      text-decoration:none;
+      color:var(--muted);
+      transition:.3s;
+    }
+
+    .footer-links a:hover{
+      color:var(--white);
+    }
+
+    .newsletter{
+      margin-top:24px;
+      display:flex;
+      gap:12px;
+    }
+
+    .newsletter input{
+      flex:1;
+      padding:16px 18px;
+      border-radius:18px;
+      border:none;
+      background:rgba(255,255,255,.05);
+      color:var(--white);
+      outline:none;
+    }
+
+    /* REVEAL */
+
+    .reveal{
+      opacity:0;
+      transform:translateY(40px);
+      transition:
+      opacity 1s var(--transition),
+      transform 1s var(--transition);
+    }
+
+    .reveal.active{
+      opacity:1;
+      transform:none;
+    }
+
+    /* LOADER */
+
+    .loader{
+      position:fixed;
+      inset:0;
+      background:#04060a;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      z-index:9999;
+      transition:.8s;
+    }
+
+    .loader.hidden{
+      opacity:0;
+      visibility:hidden;
+    }
+
+    .loader-ring{
+      width:120px;
+      height:120px;
+      border-radius:50%;
+      border:2px solid rgba(255,255,255,.08);
+      border-top-color:var(--emerald);
+      animation:spin 1s linear infinite;
+    }
+
+    /* ANIMATIONS */
+
+    @keyframes spin{
+      to{
+        transform:rotate(360deg);
+      }
+    }
+
+    @keyframes float{
+      0%,100%{
+        transform:translateY(0px);
+      }
+
+      50%{
+        transform:translateY(-20px);
+      }
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:1100px){
+
+      .hero-grid,
+      .story-grid,
+      .donation-wrapper,
+      .footer-grid{
+        grid-template-columns:1fr;
+      }
+
+      .impact-grid,
+      .tiers,
+      .innovation-grid{
+        grid-template-columns:1fr 1fr;
+      }
+
+      .timeline::before{
+        left:20px;
+      }
+
+      .timeline-item{
+        width:100%;
+        left:0 !important;
+        text-align:left !important;
+        padding-left:60px;
+      }
+
+      .hero-visual{
+        height:500px;
+      }
+    }
+
+    @media(max-width:768px){
+
+      :root{
+        --container:min(100% - 40px);
+      }
+
+      .nav-links{
+        display:none;
+      }
+
+      .impact-grid,
+      .tiers,
+      .innovation-grid,
+      .amounts{
+        grid-template-columns:1fr;
+      }
+
+      .hero-panel{
+        inset:20px;
+      }
+
+      .floating-card{
+        position:relative;
+        margin-bottom:20px;
+      }
+
+      .testimonial{
+        min-width:100%;
+      }
+
+      .cta-panel{
+        padding:70px 30px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="loader">
+    <div class="loader-ring"></div>
+  </div>
+
+  <div class="cursor-glow"></div>
+
+  <!-- NAVBAR -->
+
+  <nav id="navbar">
+    <div class="nav-inner">
+
+      <div class="logo">
+        <div class="logo-dot"></div>
+        NOVA TERRA FOUNDATION
+      </div>
+
+      <div class="nav-links">
+        <a href="#impact">Impact</a>
+        <a href="#innovation">Innovation</a>
+        <a href="#donate">Donate</a>
+        <a href="#roadmap">Roadmap</a>
+
+        <a class="btn btn-primary" href="#">
+          Join The Mission
+        </a>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="container hero-grid">
+
+      <div class="hero-copy reveal">
+
+        <div class="eyebrow">
+          Global Humanitarian Initiative
+        </div>
+
+        <h1>
+          Ending Malaria
+          Through Bold
+          Global Action.
+        </h1>
+
+        <p>
+          Nova Terra Foundation is mobilizing advanced research,
+          breakthrough technology, global partnerships, and
+          humanitarian funding to eradicate malaria permanently
+          across Africa and vulnerable regions worldwide.
+        </p>
+
+        <div class="hero-buttons">
+
+          <a href="#donate" class="btn btn-primary">
+            Fund The Future
+          </a>
+
+          <a href="#impact" class="btn btn-secondary">
+            Explore Impact
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="hero-visual reveal">
+
+        <div class="orb one"></div>
+        <div class="orb two"></div>
+
+        <div class="hero-panel"></div>
+
+        <div class="floating-card">
+          <p>Children Protected</p>
+          <h3>42M+</h3>
+          <p>Across high-risk malaria regions.</p>
+        </div>
+
+        <div class="floating-card">
+          <p>AI Surveillance Nodes</p>
+          <h3>1,200</h3>
+          <p>Tracking outbreaks in real time.</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- IMPACT -->
+
+  <section id="impact">
+
+    <div class="container">
+
+      <div class="section-title reveal">
+
+        <div class="eyebrow">
+          Global Reach
+        </div>
+
+        <h2>
+          Building one of the most ambitious
+          disease eradication networks on Earth.
+        </h2>
+
+      </div>
+
+      <div class="impact-grid">
+
+        <div class="glass-card reveal">
+          <div class="stat" data-target="37">0</div>
+          <p>Countries supported through long-term malaria eradication programs.</p>
+        </div>
+
+        <div class="glass-card reveal">
+          <div class="stat" data-target="2.8">0</div>
+          <p>Billion dollars deployed into vaccines, infrastructure, and outreach.</p>
+        </div>
+
+        <div class="glass-card reveal">
+          <div class="stat" data-target="94">0</div>
+          <p>Million lives directly impacted through medical intervention programs.</p>
+        </div>
+
+        <div class="glass-card reveal">
+          <div class="stat" data-target="180">0</div>
+          <p>Million mosquito nets and treatments distributed worldwide.</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- STORY -->
+
+  <section>
+
+    <div class="container story-grid">
+
+      <div class="story-image reveal"></div>
+
+      <div class="story-copy reveal">
+
+        <div class="eyebrow">
+          Human Stories
+        </div>
+
+        <h2>
+          Every breakthrough begins with a child
+          who deserves a future.
+        </h2>
+
+        <p>
+          In communities where malaria once shaped daily life,
+          access to healthcare is becoming a reality powered by
+          science, compassion, and global collaboration.
+        </p>
+
+        <p>
+          Nova Terra Foundation funds mobile clinics,
+          advanced diagnostics, rapid-response vaccine
+          deployments, and community-led medical systems
+          that transform vulnerable regions into resilient ecosystems.
+        </p>
+
+        <p>
+          Behind every statistic is a family protected,
+          a classroom restored, and a generation given
+          the chance to thrive beyond survival.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- INNOVATION -->
+
+  <section id="innovation">
+
+    <div class="container">
+
+      <div class="section-title reveal">
+
+        <div class="eyebrow">
+          Research & Innovation
+        </div>
+
+        <h2>
+          Advanced technology accelerating the
+          end of malaria.
+        </h2>
+
+      </div>
+
+      <div class="innovation-grid">
+
+        <div class="innovation-card reveal">
+          <div class="icon">✦</div>
+          <h3>AI-Powered Outbreak Intelligence</h3>
+          <p>
+            Real-time predictive systems identifying malaria
+            hotspots before outbreaks escalate into humanitarian crises.
+          </p>
+        </div>
+
+        <div class="innovation-card reveal">
+          <div class="icon">✦</div>
+          <h3>Next-Generation Vaccine Research</h3>
+          <p>
+            Funding elite global laboratories focused on scalable,
+            long-term malaria immunity breakthroughs.
+          </p>
+        </div>
+
+        <div class="innovation-card reveal">
+          <div class="icon">✦</div>
+          <h3>Medical Supply Logistics</h3>
+          <p>
+            Intelligent delivery infrastructure optimizing medicine,
+            blood testing, and emergency distribution networks.
+          </p>
+        </div>
+
+        <div class="innovation-card reveal">
+          <div class="icon">✦</div>
+          <h3>Community Healthcare Ecosystems</h3>
+          <p>
+            Empowering local healthcare professionals with funding,
+            training, digital tools, and sustainable infrastructure.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- DONATION -->
+
+  <section id="donate">
+
+    <div class="container donation-wrapper">
+
+      <div class="reveal">
+
+        <div class="eyebrow">
+          Fund The Mission
+        </div>
+
+        <h2>
+          Transform donations into
+          measurable global impact.
+        </h2>
+
+        <p>
+          Every contribution powers vaccine development,
+          rural healthcare expansion, AI disease tracking,
+          and life-saving treatment programs.
+        </p>
+
+        <div class="tiers">
+
+          <div class="tier active">
+            <h3>$50</h3>
+            <p>Protects vulnerable families with malaria prevention kits.</p>
+          </div>
+
+          <div class="tier">
+            <h3>$250</h3>
+            <p>Funds rapid diagnostic equipment for mobile clinics.</p>
+          </div>
+
+          <div class="tier">
+            <h3>$1000</h3>
+            <p>Supports advanced research and regional medical systems.</p>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="donation-panel reveal">
+
+        <div class="eyebrow">
+          Secure Contribution
+        </div>
+
+        <h2>
+          Choose Your Impact
+        </h2>
+
+        <div class="amounts">
+
+          <div class="amount-btn active">$25</div>
+          <div class="amount-btn">$100</div>
+          <div class="amount-btn">$250</div>
+          <div class="amount-btn">$500</div>
+          <div class="amount-btn">$1000</div>
+          <div class="amount-btn">Custom</div>
+
+        </div>
+
+        <a href="#" class="btn btn-primary" style="width:100%; margin-top:12px;">
+          Continue Secure Donation
+        </a>
+
+        <div class="secure">
+          🔒 Enterprise-grade payment encryption & transparency reporting.
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ROADMAP -->
+
+  <section id="roadmap">
+
+    <div class="container">
+
+      <div class="section-title reveal">
+
+        <div class="eyebrow">
+          Mission Roadmap
+        </div>
+
+        <h2>
+          A long-term strategy designed to eliminate
+          malaria permanently.
+        </h2>
+
+      </div>
+
+      <div class="timeline">
+
+        <div class="timeline-item reveal">
+          <div class="timeline-card">
+            <div class="timeline-year">2021</div>
+            <h3>Foundation Launch</h3>
+            <p>
+              Established multi-country malaria prevention
+              and emergency treatment partnerships.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-card">
+            <div class="timeline-year">2023</div>
+            <h3>AI Surveillance Expansion</h3>
+            <p>
+              Deployed predictive disease monitoring systems
+              across vulnerable regions.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-card">
+            <div class="timeline-year">2025</div>
+            <h3>Continental Healthcare Networks</h3>
+            <p>
+              Funding large-scale mobile clinics and vaccine distribution infrastructure.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-card">
+            <div class="timeline-year">2030</div>
+            <h3>Global Eradication Milestone</h3>
+            <p>
+              Driving coordinated international efforts toward permanent eradication.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- TESTIMONIALS -->
+
+  <section>
+
+    <div class="container">
+
+      <div class="section-title reveal">
+
+        <div class="eyebrow">
+          Voices From The Mission
+        </div>
+
+        <h2>
+          Trusted by researchers,
+          doctors, and global partners.
+        </h2>
+
+      </div>
+
+      <div class="testimonial-slider">
+
+        <div class="testimonial reveal">
+          <div class="quote">
+            “Nova Terra has transformed how healthcare reaches remote communities.
+            Their infrastructure investment is unlike anything we've seen.”
+          </div>
+
+          <strong>Dr. Amina Okafor</strong>
+          <p>Regional Infectious Disease Specialist</p>
+        </div>
+
+        <div class="testimonial reveal">
+          <div class="quote">
+            “The organization combines scientific precision with genuine
+            humanitarian empathy. Their innovation strategy is world-class.”
+          </div>
+
+          <strong>Professor Daniel Mensah</strong>
+          <p>Global Vaccine Research Consortium</p>
+        </div>
+
+        <div class="testimonial reveal">
+          <div class="quote">
+            “Their AI-driven response systems helped us identify outbreak risks
+            weeks before local escalation.”
+          </div>
+
+          <strong>Leila Hassan</strong>
+          <p>Field Operations Director</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CTA -->
+
+  <section class="cta">
+
+    <div class="container">
+
+      <div class="cta-panel reveal">
+
+        <div class="eyebrow">
+          Join A Global Movement
+        </div>
+
+        <h2>
+          The end of malaria will not be achieved
+          by hope alone — but by decisive action,
+          innovation, and collective ambition.
+        </h2>
+
+        <p>
+          Partner with researchers, governments,
+          innovators, and humanitarian leaders building
+          one of the most ambitious health initiatives of our time.
+        </p>
+
+        <div class="hero-buttons" style="justify-content:center;">
+
+          <a href="#" class="btn btn-primary">
+            Donate Today
+          </a>
+
+          <a href="#" class="btn btn-secondary">
+            Become A Partner
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="container footer-grid">
+
+      <div>
+
+        <div class="logo">
+          <div class="logo-dot"></div>
+          NOVA TERRA FOUNDATION
+        </div>
+
+        <p style="margin-top:24px; max-width:420px;">
+          Advancing global collaboration, scientific innovation,
+          and humanitarian infrastructure to eradicate malaria permanently.
+        </p>
+
+        <div class="newsletter">
+
+          <input type="email" placeholder="Enter your email">
+
+          <a href="#" class="btn btn-primary">
+            Subscribe
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="footer-links">
+        <h4>Organization</h4>
+        <a href="#">About</a>
+        <a href="#">Mission</a>
+        <a href="#">Impact</a>
+        <a href="#">Research</a>
+      </div>
+
+      <div class="footer-links">
+        <h4>Initiatives</h4>
+        <a href="#">Vaccines</a>
+        <a href="#">AI Tracking</a>
+        <a href="#">Healthcare</a>
+        <a href="#">Outreach</a>
+      </div>
+
+      <div class="footer-links">
+        <h4>Connect</h4>
+        <a href="#">Instagram</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">Twitter</a>
+        <a href="#">Global Partnerships</a>
+      </div>
+
+    </div>
+
+  </footer>
+
+  <script>
+
+    // LOADER
+
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.querySelector('.loader')
+        .classList.add('hidden');
+      }, 1200);
+    });
+
+    // NAVBAR SCROLL
+
+    const navbar = document.getElementById('navbar');
+
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle(
+        'scrolled',
+        window.scrollY > 40
+      );
+    });
+
+    // REVEAL ANIMATION
+
+    const reveals =
+      document.querySelectorAll('.reveal');
+
+    const observer =
+      new IntersectionObserver(entries => {
+
+        entries.forEach(entry => {
+
+          if(entry.isIntersecting){
+            entry.target.classList.add('active');
+          }
+
+        });
+
+      }, {
+        threshold:.15
+      });
+
+    reveals.forEach(item => observer.observe(item));
+
+    // COUNTERS
+
+    const counters =
+      document.querySelectorAll('.stat');
+
+    const counterObserver =
+      new IntersectionObserver(entries => {
+
+        entries.forEach(entry => {
+
+          if(entry.isIntersecting){
+
+            const counter = entry.target;
+            const target =
+              parseFloat(counter.dataset.target);
+
+            let count = 0;
+
+            const update = () => {
+
+              count += target / 80;
+
+              if(count < target){
+
+                counter.innerText =
+                target % 1 !== 0
+                ? count.toFixed(1)
+                : Math.floor(count);
+
+                requestAnimationFrame(update);
+
+              } else {
+
+                counter.innerText =
+                target % 1 !== 0
+                ? target + 'B+'
+                : target + '+';
+
+              }
+
+            };
+
+            update();
+
+            counterObserver.unobserve(counter);
+
+          }
+
+        });
+
+      }, {
+        threshold:.5
+      });
+
+    counters.forEach(counter =>
+      counterObserver.observe(counter)
+    );
+
+    // CURSOR GLOW
+
+    const glow =
+      document.querySelector('.cursor-glow');
+
+    window.addEventListener('mousemove', e => {
+
+      glow.style.left = e.clientX + 'px';
+      glow.style.top = e.clientY + 'px';
+
+    });
+
+    // MAGNETIC BUTTONS
+
+    document.querySelectorAll('.btn').forEach(btn => {
+
+      btn.addEventListener('mousemove', e => {
+
+        const rect = btn.getBoundingClientRect();
+
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+
+        btn.style.transform =
+        `translate(${x * .15}px, ${y * .2}px)`;
+
+      });
+
+      btn.addEventListener('mouseleave', () => {
+
+        btn.style.transform = 'translate(0,0)';
+
+      });
+
+    });
+
+    // DONATION BUTTON ACTIVE STATES
+
+    document.querySelectorAll('.amount-btn')
+    .forEach(btn => {
+
+      btn.addEventListener('click', () => {
+
+        document.querySelectorAll('.amount-btn')
+        .forEach(b => b.classList.remove('active'));
+
+        btn.classList.add('active');
+
+      });
+
+    });
+
+    document.querySelectorAll('.tier')
+    .forEach(card => {
+
+      card.addEventListener('click', () => {
+
+        document.querySelectorAll('.tier')
+        .forEach(c => c.classList.remove('active'));
+
+        card.classList.add('active');
+
+      });
+
+    });
+
+  </script>
+
+</body>
+</html>
+</html>
